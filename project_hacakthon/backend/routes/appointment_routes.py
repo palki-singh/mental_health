@@ -74,10 +74,14 @@ def get_appointments():
         
     result = []
     for appt in appointments:
+        therapist = User.query.get(appt.therapist_id)
+        patient   = User.query.get(appt.patient_id)
         result.append({
             "id": appt.id,
             "patient_id": appt.patient_id,
+            "patient_name": patient.full_name if patient else "Unknown",
             "therapist_id": appt.therapist_id,
+            "therapist_name": therapist.full_name if therapist else "Unknown",
             "start_time": appt.start_time.isoformat(),
             "end_time": appt.end_time.isoformat(),
             "status": appt.status,
